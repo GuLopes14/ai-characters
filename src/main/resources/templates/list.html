@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="dracula" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+    <title th:text="#{character.list}">Lista de Personagens</title>
+</head>
+<body>
+    <div class="flex justify-end p-4">
+        <div class="dropdown dropdown-end">
+            <label tabindex="0" class="btn btn-soft btn-ghost m-1">🌎</label>
+            <ul tabindex="0" class="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-32">
+                <li><a href="?lang=pt_BR">🇧🇷 Português</a></li>
+                <li><a href="?lang=en_US">🏴 English</a></li>
+                <li><a href="?lang=es_ES">🇪🇸 Español</a></li>
+            </ul>
+        </div>
+    </div>
+    <h1 class="p-8 text-primary" th:text="#{character.list}">Personagens</h1>
+    <main class="grid place-items-center p-8">
+        <a th:href="@{/characters/new}" class="btn btn-soft btn-primary mb-4" th:text="#{character.new}">Novo Personagem</a>
+        <div class="overflow-x-auto w-full max-w-4xl">
+            <table class="table table-zebra w-full rounded-lg overflow-hidden">
+                <thead class="bg-primary text-primary-content">
+                    <tr>
+                        <th>ID</th>
+                        <th th:text="#{name}">Nome</th>
+                        <th th:text="#{species}">Espécie</th>
+                        <th th:text="#{startingLevel}">Nível Inicial</th>
+                        <th th:text="#{specialAbility}">Habilidade Especial</th>
+                        <th th:text="#{bio}">Bio</th>
+                        <th th:text="#{creationDate}">Data de Criação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="personagem : ${personagens}">
+                        <td th:text="${personagem.id}"></td>
+                        <td th:text="${personagem.name}"></td>
+                        <td th:text="#{${'species.' + personagem.species.name()}}"></td>
+                        <td th:text="${personagem.startingLevel}"></td>
+                        <td th:text="${personagem.specialAbility}"></td>
+                        <td th:text="${personagem.bio}"></td>
+                        <td th:text="${personagem.creationDate}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

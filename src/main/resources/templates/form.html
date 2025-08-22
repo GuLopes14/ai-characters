@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="dracula">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+    <title>Personagem</title>
+</head>
+<body>
+<h1 class="p-8 text-primary">Personagem</h1>
+
+<!-- Exemplo de botão para alterar idioma, pode ser colocado na navbar ou no topo da página -->
+<div class="flex justify-end p-4">
+    <div class="dropdown dropdown-end">
+        <label tabindex="0" class="btn btn-soft btn-ghost m-1">🌎</label>
+        <ul tabindex="0" class="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-32">
+            <li><a href="?lang=pt_BR">🇧🇷 Português</a></li>
+            <li><a href="?lang=en_US">🏴 English</a></li>
+            <li><a href="?lang=es_ES">🇪🇸 Español</a></li>
+        </ul>
+    </div>
+</div>
+
+<main class="grid place-items-center p-8">
+    <h2 class="font-bold text-xl" th:text="#{character.new}">Novo Personagem</h2>
+    <form th:action="@{/characters/new}" th:object="${personagem}" method="post" class="w-full max-w-md">
+        <fieldset class="fieldset">
+            <legend class="fieldset-legend" th:text="#{name}">Nome</legend>
+            <input th:field="*{name}" type="text" class="input" th:errorclass="input-error" />
+            <p class="label text-error" th:errors="*{name}"></p>
+        </fieldset>
+
+        <fieldset class="fieldset">
+            <legend class="fieldset-legend" th:text="#{species}">Espécie</legend>
+            <select th:field="*{species}" class="select" th:errorclass="select-error">
+                <option th:each="s : ${T(br.com.fiap.personagens.model.dto.SpeciesDTO).values()}"
+                        th:value="${s}" th:text="#{${'species.' + s.name()}}"></option>
+            </select>
+            <p class="label text-error" th:errors="*{species}"></p>
+        </fieldset>
+
+        <fieldset class="fieldset">
+            <legend class="fieldset-legend" th:text="#{startingLevel}">Nível Inicial</legend>
+            <input th:field="*{startingLevel}" type="number" min="1" max="100" class="input" th:errorclass="input-error" />
+            <p class="label text-error" th:errors="*{startingLevel}"></p>
+        </fieldset>
+
+        <fieldset class="fieldset">
+            <legend class="fieldset-legend" th:text="#{specialAbility}">Habilidade Especial</legend>
+            <input th:field="*{specialAbility}" type="text" maxlength="60" class="input" th:errorclass="input-error" />
+            <p class="label text-error" th:errors="*{specialAbility}"></p>
+        </fieldset>
+
+        <fieldset class="fieldset">
+            <legend class="fieldset-legend" th:text="#{bio}">Biografia</legend>
+            <textarea th:field="*{bio}" maxlength="280" class="textarea" th:errorclass="textarea-error"></textarea>
+            <p class="label text-error" th:errors="*{bio}"></p>
+        </fieldset>
+
+        <fieldset class="fieldset">
+            <legend class="fieldset-legend" th:text="#{creationDate}">Data de Criação</legend>
+            <input th:field="*{creationDate}" type="date" class="input" th:errorclass="input-error" />
+            <p class="label text-error" th:errors="*{creationDate}"></p>
+        </fieldset>
+
+        <div class="flex justify-between max-w-md mt-4">
+            <a href="/characters" class="btn btn-soft" th:text="#{cancel}">Cancelar</a>
+            <button type="submit" class="btn btn-soft btn-primary" th:text="#{save}">Salvar</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>
